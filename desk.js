@@ -45,7 +45,7 @@ function setLinks() {
   const named = (values) => "(" + values.map(v => '"' + v + '"').join(" OR ") + ")";
   const terms = byId("keywords").value.trim();
   const topic = current.topics.length ? named(current.topics.slice(0, 5)) : "";
-  const period = {12:"12h",24:"1d",72:"3d"}[byId("period").value];
+  const period = {12:"12h",24:"1d",72:"3d",720:"30d"}[byId("period").value];
   const scope = "(" + compact.map(v => "site:" + v).join(" OR ") + ")";
   const query = [named(current.words.slice(0, 4)), topic, terms ? named([terms.replaceAll('"', "")]) : "", scope, "when:" + period].filter(Boolean).join(" ");
   const url = new URL("https://news.google.com/search");
@@ -71,6 +71,14 @@ function selectTrack(key) {
   for (const button of byId("tracks").children) button.setAttribute("aria-pressed", String(button.dataset.track === track));
   byId("section-title").textContent = config[key].title;
   byId("description").textContent = config[key].description;
+  const period = byId("period");
+  period.querySelector('option[value="720"]')?.remove();
+  if (key === "id" || key === "vi") {
+    period.append(make("option", "最近 30 天", {value:"720"}));
+    period.value = "720";
+  } else {
+    period.value = "24";
+  }
   byId("region").replaceChildren(make("option", "全部地區", {value:""}),
     ...Object.keys(config[key].sources).map(region => make("option", region)));
   byId("keywords").value = supplements[key] ?? "";
@@ -127,7 +135,7 @@ function createStory(row) {
   if (row.summary) article.append(make("p", row.summary));
   if (row.copies?.length) {
     const duplicates = make("details");
-    duplicates.append(make("summary", "同標題來源 " + row.copies.length + " 則"));
+    duplicates.append(make("summary", "相關來源 " + row.copies.length + " 則"));
     const links = make("ul");
     for (const copy of row.copies) {
       if (!validURL(copy.url)) continue;
