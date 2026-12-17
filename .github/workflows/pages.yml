@@ -1,0 +1,39 @@
+name: Publish newsdesk
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '23 */3 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: newsdesk-pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Build news index
+        run: |
+          mkdir public
+          cp index.html desk.js tracks.json public/
+          python3 fetch_news.py public/news.json
+          python3 -c 'import json; from pathlib import Path; x = json.loads(Path("public/news.json").read_text()); print(x["status"], len(x["articles"]), "articles")'
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: public
+      - name: Publish
+        id: deployment
+        uses: actions/deploy-pages@v4

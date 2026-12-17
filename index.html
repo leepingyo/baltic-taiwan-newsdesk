@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="立陶宛、西語、印尼語與越南語涉台新聞追蹤">
+<title>涉台新聞追蹤｜波羅的海觀測站</title>
+<style>
+:root{color-scheme:light;--ink:#16302d;--muted:#465e59;--accent:#18594e;--line:#cfdfd9;--paper:#f1f6f3;--white:#fff}
+*{box-sizing:border-box} body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+header{background:#113e36;color:#fff;padding:1rem max(1.2rem,calc((100vw - 1180px)/2));}
+header a{color:#fff} .top{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;border-bottom:1px solid #608075;padding-bottom:.75rem}
+.hero{padding:1.3rem 0 1.5rem}.hero p{margin:0;color:#d2e6dd}
+h1{font-size:clamp(2rem,5vw,3.4rem);line-height:1.12;margin:.35rem 0 .7rem}
+h2{font-size:1.45rem;margin:0 0 .35rem} h3{font-size:1.17rem;margin:.25rem 0}
+a{color:var(--accent);text-underline-offset:3px}button,input,select{font:inherit}
+button,input,select,.link-button{border:1px solid #a9beb5;border-radius:.45rem;padding:.45rem .7rem;background:var(--white);color:var(--ink)}
+button{cursor:pointer} button[aria-pressed="true"],.primary{color:white;background:var(--accent);border-color:var(--accent)}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #a86c29;outline-offset:2px}
+main{max-width:1220px;margin:auto;padding:1.2rem}.tabs,.controls,.links,.meta,.row-actions,.heading{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem}
+.tabs{margin-bottom:1rem}.layout{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:1rem}
+.panel,article{background:var(--white);border:1px solid var(--line);border-radius:.65rem;padding:1rem}
+article+article,.panel+.panel{margin-top:.7rem}.muted,small,.meta{color:var(--muted)}.meta{font-size:.9rem}
+.controls{margin:.7rem 0}.controls input{flex:1 1 12rem;min-width:0}.actions{margin:.65rem 0}
+.heading{justify-content:space-between}.row-actions{margin-top:.75rem}.row-actions button{font-size:.9rem}
+#status{font-size:.92rem;margin:.75rem 0}.tag{border-radius:2rem;padding:0 .55rem;background:#e2efe8}
+aside label{display:block;margin-top:.55rem}aside input:not([type=checkbox]),aside select{width:100%}
+.tags{color:var(--muted);overflow-wrap:anywhere} summary{cursor:pointer;font-weight:600}
+#compare table{width:100%;border-collapse:collapse;table-layout:fixed}td,th{padding:.55rem;text-align:left;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+footer{margin-top:1.2rem;font-size:.9rem;color:var(--muted)} .link-button{display:inline-block}
+@media(max-width:800px){.layout{grid-template-columns:1fr}aside{grid-row:1}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><strong>波羅的海觀測站</strong><a href="https://baltic-taiwan-newsdesk.antony-lee66.chatgpt.site/">原 Sites 工作台</a></div>
+  <div class="hero"><h1>涉台新聞追蹤</h1><p>追蹤立陶宛、拉美與西語媒體，以及印尼與越南的移工報導。</p></div>
+</header>
+<main>
+  <nav class="tabs" aria-label="搜尋語系" id="tracks"></nav>
+  <div class="layout">
+    <section aria-labelledby="section-title">
+      <div class="panel">
+        <div class="heading"><h2 id="section-title">報導總覽</h2><button id="refresh">重新載入</button></div>
+        <p class="muted" id="description"></p>
+        <div class="controls">
+          <select id="period" aria-label="報導時段"><option value="12">最近 12 小時</option><option value="24" selected>最近 24 小時</option><option value="72">最近 3 天</option></select>
+          <select id="type" aria-label="來源分類"><option value="">全部來源</option><option>新聞媒體</option><option>官方機構</option><option>社群貼文</option></select>
+          <input id="query" type="search" placeholder="搜尋標題、媒體或摘要" aria-label="搜尋清單">
+        </div>
+        <div class="controls">
+          <select id="view" aria-label="閱讀狀態"><option value="all">全部報導</option><option value="unread">未讀</option><option value="stars">收藏</option></select>
+          <button id="export">匯出 CSV</button>
+          <button id="open-compare" aria-expanded="false" aria-controls="compare">逐筆比對 <span id="count">0</span>/2</button>
+        </div>
+        <p id="status" class="muted" role="status"></p>
+      </div>
+      <section class="panel" id="compare" aria-label="逐筆比對" hidden></section>
+      <div id="list" class="actions"></div>
+    </section>
+    <aside aria-label="搜尋工具">
+      <section class="panel">
+        <h3>搜尋來源</h3>
+        <label for="region">媒體地區</label><select id="region"></select>
+        <label for="keywords">補充關鍵詞</label><input id="keywords" placeholder="例如 Paraguay 或 gaji">
+        <p class="tags" id="terms"></p>
+        <div class="links"><a class="link-button" id="news-link" target="_blank" rel="noopener">開啟新聞補搜</a></div>
+        <p class="muted" id="coverage"></p>
+        <details><summary>媒體網域</summary><p class="tags" id="domains"></p></details>
+      </section>
+      <section class="panel">
+        <h3>社群與手動加入</h3>
+        <div class="links" id="social"></div>
+        <label><input type="checkbox" id="auto" checked> 開啟頁面時每 15 分鐘重新載入</label>
+        <details>
+          <summary>加入報導或貼文</summary>
+          <form id="manual">
+            <label>原文標題<input name="title" required maxlength="400"></label>
+            <label>原文網址<input name="url" required type="url" placeholder="https://"></label>
+            <label>媒體或帳號<input name="source" required maxlength="200"></label>
+            <label>來源分類<select name="type"><option>新聞媒體</option><option>官方機構</option><option>社群貼文</option></select></label>
+            <label>發布時間（台北）<input name="date" required type="datetime-local"></label>
+            <label>人物與事件<input name="event" maxlength="800"></label>
+            <label>摘要<input name="summary" maxlength="1200"></label>
+            <button class="primary actions">加入</button>
+            <output id="manual-status"></output>
+          </form>
+        </details>
+      </section>
+    </aside>
+  </div>
+  <footer>時間以台北時區顯示。手動加入的報導、閱讀紀錄及收藏儲存在本機瀏覽器。自動收錄涵蓋已列名且受搜尋索引收錄的來源。</footer>
+</main>
+<script type="module" src="./desk.js"></script>
+</body>
+</html>

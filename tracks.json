@@ -1,0 +1,274 @@
+{
+  "lt": {
+    "label": "立陶宛語",
+    "title": "立陶宛語涉台報導",
+    "description": "追蹤立陶宛媒體與官方來源中的台灣議題。",
+    "locale": "lt-LT",
+    "edition": "LT",
+    "words": [
+      "Taivanas",
+      "Taivano",
+      "Taivane",
+      "Taivanu",
+      "Taivaniečių",
+      "Taivanui"
+    ],
+    "topics": [],
+    "sources": {
+      "立陶宛": [
+        "lrt.lt",
+        "delfi.lt",
+        "15min.lt",
+        "lrytas.lt",
+        "tv3.lt",
+        "vz.lt",
+        "respublika.lt",
+        "alfa.lt",
+        "bns.lt",
+        "elta.lt",
+        "urm.lt",
+        "lrs.lt",
+        "lrv.lt"
+      ]
+    }
+  },
+  "es": {
+    "label": "西班牙語",
+    "title": "拉美與西語媒體｜台灣外交",
+    "description": "涵蓋邦交、代表處、互訪、國際參與、外交承認及對外經貿合作。",
+    "locale": "es-419",
+    "edition": "MX",
+    "words": [
+      "Taiwán",
+      "Taiwan",
+      "Taipéi"
+    ],
+    "topics": [
+      "diplomacia",
+      "diplomático",
+      "relaciones",
+      "embajada",
+      "embajador",
+      "representante",
+      "reconocimiento",
+      "delegación",
+      "visita",
+      "acuerdo",
+      "aliado",
+      "cooperación",
+      "ONU",
+      "OMS",
+      "presidente",
+      "canciller",
+      "parlamento",
+      "ministerio de exteriores",
+      "política exterior",
+      "tratado",
+      "soberanía"
+    ],
+    "sources": {
+      "巴拉圭": [
+        "abc.com.py",
+        "ultimahora.com",
+        "lanacion.com.py",
+        "hoy.com.py",
+        "megacadena.com.py",
+        "monumental.com.py",
+        "elnacional.com.py"
+      ],
+      "瓜地馬拉": [
+        "prensalibre.com",
+        "lahora.gt",
+        "emisorasunidas.com",
+        "soy502.com",
+        "republica.com"
+      ],
+      "宏都拉斯": [
+        "laprensa.hn",
+        "elheraldo.hn",
+        "latribuna.hn"
+      ],
+      "薩爾瓦多": [
+        "elsalvador.com",
+        "laprensagrafica.com",
+        "diario.elmundo.sv"
+      ],
+      "尼加拉瓜": [
+        "confidencial.digital",
+        "laprensani.com",
+        "100noticias.com.ni"
+      ],
+      "哥斯大黎加": [
+        "nacion.com",
+        "crhoy.com",
+        "semanariouniversidad.com"
+      ],
+      "巴拿馬": [
+        "prensa.com",
+        "laestrella.com.pa",
+        "tvn-2.com"
+      ],
+      "墨西哥": [
+        "eluniversal.com.mx",
+        "milenio.com",
+        "jornada.com.mx",
+        "eleconomista.com.mx",
+        "animalpolitico.com"
+      ],
+      "多明尼加": [
+        "diariolibre.com",
+        "listindiario.com",
+        "hoy.com.do"
+      ],
+      "古巴": [
+        "14ymedio.com",
+        "granma.cu",
+        "cubadebate.cu"
+      ],
+      "波多黎各": [
+        "elnuevodia.com",
+        "primerahora.com"
+      ],
+      "哥倫比亞": [
+        "eltiempo.com",
+        "elespectador.com",
+        "semana.com"
+      ],
+      "委內瑞拉": [
+        "el-nacional.com",
+        "efectococuyo.com"
+      ],
+      "厄瓜多": [
+        "eluniverso.com",
+        "primicias.ec",
+        "elcomercio.com"
+      ],
+      "秘魯": [
+        "elcomercio.pe",
+        "larepublica.pe",
+        "rpp.pe"
+      ],
+      "玻利維亞": [
+        "eldeber.com.bo",
+        "lostiempos.com"
+      ],
+      "智利": [
+        "latercera.com",
+        "emol.com",
+        "biobiochile.cl"
+      ],
+      "阿根廷": [
+        "clarin.com",
+        "lanacion.com.ar",
+        "infobae.com",
+        "pagina12.com.ar"
+      ],
+      "烏拉圭": [
+        "elpais.com.uy",
+        "elobservador.com.uy",
+        "ladiaria.com.uy"
+      ],
+      "西班牙與國際西語媒體": [
+        "elpais.com",
+        "rtve.es",
+        "efe.com",
+        "europapress.es",
+        "lavanguardia.com",
+        "elmundo.es",
+        "abc.es",
+        "eldiario.es",
+        "20minutos.es",
+        "cnnespanol.cnn.com",
+        "bbc.com/mundo",
+        "dw.com/es",
+        "france24.com/es",
+        "vozdeamerica.com",
+        "apnews.com/hub/noticias-en-espanol"
+      ]
+    },
+    "languageFilter": true
+  },
+  "id": {
+    "label": "印尼語",
+    "title": "印尼媒體｜台灣與移工",
+    "description": "追蹤印尼移工在台的仲介、薪資、勞權、看護、漁工與招募政策。",
+    "locale": "id",
+    "edition": "ID",
+    "words": [
+      "Taiwan",
+      "Taipei"
+    ],
+    "topics": [
+      "pekerja migran",
+      "buruh migran",
+      "tenaga kerja Indonesia",
+      "TKI",
+      "PMI",
+      "ABK",
+      "pekerja rumah tangga",
+      "pekerja asing",
+      "KDEI",
+      "perekrutan",
+      "gaji pekerja"
+    ],
+    "sources": {
+      "印尼": [
+        "antaranews.com",
+        "kompas.com",
+        "detik.com",
+        "tempo.co",
+        "cnnindonesia.com",
+        "liputan6.com",
+        "tribunnews.com",
+        "republika.co.id",
+        "kumparan.com",
+        "migrantcare.net",
+        "rri.co.id",
+        "suara.com",
+        "tvonenews.com",
+        "indonesia.go.id"
+      ]
+    }
+  },
+  "vi": {
+    "label": "越南語",
+    "title": "越南媒體｜台灣與移工",
+    "description": "追蹤赴台就業、勞動輸出、仲介、照護、勞權與招募政策。",
+    "locale": "vi",
+    "edition": "VN",
+    "words": [
+      "Đài Loan",
+      "Đài Bắc"
+    ],
+    "topics": [
+      "lao động",
+      "xuất khẩu lao động",
+      "lao động di cư",
+      "giúp việc",
+      "thuyền viên",
+      "người lao động",
+      "tuyển dụng",
+      "môi giới",
+      "việc làm",
+      "lương"
+    ],
+    "sources": {
+      "越南": [
+        "vnexpress.net",
+        "tuoitre.vn",
+        "thanhnien.vn",
+        "vietnamnet.vn",
+        "vietnamplus.vn",
+        "nhandan.vn",
+        "laodong.vn",
+        "dantri.com.vn",
+        "vov.vn",
+        "vtv.vn",
+        "tienphong.vn",
+        "nld.com.vn",
+        "baochinhphu.vn",
+        "plo.vn"
+      ]
+    }
+  }
+}
