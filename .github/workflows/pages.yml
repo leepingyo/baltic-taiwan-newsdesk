@@ -5,35 +5,81 @@ on:
   schedule:
     - cron: '23 */3 * * *'
   workflow_dispatch:
+    inputs:
+      recovery_artifact_id:
+        description: 'GitHub Pages artifact ID to restore (leave blank for a fresh index)'
+        type: string
+        required: false
 
 permissions:
   contents: read
-  pages: write
-  id-token: write
 
 concurrency:
   group: newsdesk-pages
   cancel-in-progress: false
 
 jobs:
-  publish:
+  build:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+    permissions:
+      contents: read
+      actions: read
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/configure-pages@v5
-      - name: Build news index
+      - name: Prepare site
         run: |
           mkdir public
           cp index.html desk.js tracks.json public/
-          python3 fetch_news.py public/news.json
+      - name: Build news index
+        if: ${{ inputs.recovery_artifact_id == '' }}
+        run: python3 fetch_news.py public/news.json
+      - name: Restore news index
+        if: ${{ inputs.recovery_artifact_id != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ARTIFACT_ID: ${{ inputs.recovery_artifact_id }}
+        run: |
+          if [[ ! "$ARTIFACT_ID" =~ ^[0-9]+$ ]]; then
+            echo "::error::Expected a numeric artifact ID."
+            exit 1
+          fi
+
+          endpoint="repos/${GITHUB_REPOSITORY}/actions/artifacts/${ARTIFACT_ID}"
+          metadata="$(gh api "$endpoint")"
+          digest="$(jq -er '
+            select(.name == "github-pages" and .expired == false and .workflow_run.head_branch == "main")
+            | .digest
+            | select(type == "string" and test("^sha256:[0-9a-f]{64}$"))
+          ' <<< "$metadata")"
+
+          archive="$RUNNER_TEMP/newsdesk-recovery.zip"
+          gh api "$endpoint/zip" > "$archive"
+          printf '%s  %s\n' "${digest#sha256:}" "$archive" | sha256sum --check --status
+          unzip -p "$archive" artifact.tar | tar -xOf - ./news.json > public/news.json
+      - name: Validate news index
+        run: |
           python3 -c 'import json; from pathlib import Path; x = json.loads(Path("public/news.json").read_text()); print(x["status"], len(x["articles"]), "articles")'
       - uses: actions/upload-pages-artifact@v3
         with:
           path: public
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/configure-pages@v5
+      # The artifact may take time to appear in the listing used by deploy-pages.
+      - name: Wait for Pages artifact visibility
+        run: sleep 60
       - name: Publish
         id: deployment
         uses: actions/deploy-pages@v4
